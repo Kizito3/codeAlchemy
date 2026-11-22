@@ -549,6 +549,244 @@ export const SOLUTIONS: Solution[] = [
     ],
     updated: UPDATED,
   },
+
+  // _____________________ SEO GEO AEO _____________________________
+
+    {
+    slug: "seo-aeo-geo-services",
+    label: "SEO, AEO & GEO",
+    audience:
+      "Businesses, organisations and agencies in Nigeria that want to be found on Google and cited in AI answers",
+    title: "SEO, AEO & GEO Services in Nigeria | codeAlchemy",
+    description:
+      "SEO, AEO and GEO for Nigerian businesses: get found on Google and cited in AI answers from ChatGPT, Gemini and Perplexity. Clear scope, honest reporting.",
+    h1: "Be found on Google, and named in the answers AI gives.",
+    lede: "codeAlchemy helps Nigerian businesses show up where customers now look: Google search, AI Overviews and AI assistants such as ChatGPT, Gemini and Perplexity. We combine SEO, AEO and GEO into one practical plan, built on a fast, well-structured website and content that answers real questions.",
+    scope:
+      "Technical SEO, content strategy, structured data, answer-ready pages, AI-search visibility and monthly reporting",
+    needsHeading: "What search visibility needs today.",
+    needs: [
+      {
+        title: "SEO: be easy for search engines to find and understand",
+        text: "Search engine optimisation (SEO) is the work of making your site fast, crawlable and relevant so it can rank for what your customers search. It covers technical health, page content, internal links and local signals such as your Google Business Profile.",
+      },
+      {
+        title: "AEO: give clear, direct answers to real questions",
+        text: "Answer engine optimisation (AEO) means structuring content so search features and voice assistants can lift a direct answer from your page. That means question-led headings, short plain-language answers and FAQ markup.",
+      },
+      {
+        title: "GEO: be a source AI assistants trust and cite",
+        text: "Generative engine optimisation (GEO) is about being understood and cited by AI tools that write answers instead of listing links. They favour clear entities, consistent business details, original information and well-organised pages.",
+      },
+      {
+        title: "Local relevance across Nigerian cities",
+        text: "People search by place: “web designer in Port Harcourt”, “solar installer in Lagos”. Location pages, accurate business listings and genuine local content help you appear for the places you serve.",
+      },
+      {
+        title: "A website that supports all three",
+        text: "Slow pages, messy URLs and missing structured data hold back every channel at once. Good search visibility starts with a solid technical foundation, especially on mobile and variable connections.",
+      },
+    ],
+    features: [
+      "Technical SEO audit covering crawlability, indexing, speed, mobile usability and Core Web Vitals",
+      "Keyword and question research based on how Nigerian customers actually search, including long-tail and local queries",
+      "Question-led page and FAQ content written to be quoted: a direct answer first, supporting detail after",
+      "Structured data (schema) for your organisation, services, FAQs, articles, products and local business details",
+      "Entity and brand clarity: consistent name, address, services and descriptions across your site and key listings",
+      "Google Business Profile setup and optimisation for local search",
+      "Location and service pages built to be indexed, with clean URLs and internal linking",
+      "AI-search readiness: crawler access checks, an llms.txt file where it makes sense, and content formatted for easy extraction",
+      "Citation and mention building: relevant directories, partners and publications that reinforce your credibility",
+      "Monthly reporting on rankings, traffic, enquiries and where your brand appears in AI answers",
+    ],
+    why: [
+      {
+        title: "One plan for traditional and AI search",
+        text: "SEO, AEO and GEO overlap heavily. We plan them together, so you aren't paying for three separate strategies that repeat the same work.",
+      },
+      {
+        title: "We build the websites, not just the reports",
+        text: "Because we design and develop sites, we can fix speed, structure and markup ourselves instead of sending you a list of problems to pass to someone else.",
+      },
+      {
+        title: "Built for Nigerian search behaviour",
+        text: "We research the queries, locations and devices your customers actually use, including mobile-first browsing and local-language phrasing.",
+      },
+      {
+        title: "Honest about what is and isn't controllable",
+        text: "Nobody can guarantee a ranking or an AI citation. We focus on the foundations and content that improve your chances, and we report on real outcomes, not vanity numbers.",
+      },
+    ],
+    discovery: [
+      "What do you sell or offer, and which customers and locations matter most to the business?",
+      "What questions do customers ask before they buy or book?",
+      "Where do enquiries come from today, and how are they tracked?",
+      "Who are your main competitors in search, and do any of them already appear in AI answers?",
+      "Who on your team can supply expertise, case details and updates for new content?",
+    ],
+    relatedCaseSlug: "forma-studio",
+    faqs: [
+      {
+        question: "What is the difference between SEO, AEO and GEO?",
+        answer:
+          "SEO helps your pages rank in search results. AEO structures your content so search features and voice assistants can give a direct answer from it. GEO helps AI tools such as ChatGPT, Gemini and Perplexity understand and cite your business when they generate answers. The three share the same foundations: a fast site, clear content and consistent business information.",
+      },
+      {
+        question: "Is SEO still worth it now that people use AI assistants?",
+        answer:
+          "Yes. Google search remains a major source of traffic, and many AI tools draw on web content that is well-structured and trustworthy. Strong SEO is the base that AEO and GEO build on, so it supports visibility in both.",
+      },
+      {
+        question: "Can you guarantee we will appear in ChatGPT or Google AI Overviews?",
+        answer:
+          "No, and be wary of anyone who does. AI systems choose sources using their own methods, which change often. We improve the things within your control, such as clear content, structured data, consistent details and credible mentions, and we track how often your brand appears over time.",
+      },
+      {
+        question: "How long does it take to see results?",
+        answer:
+          "Technical fixes can show effects within weeks, but ranking gains and consistent AI citations usually build over several months. The timeline depends on your competition, your current site and how much quality content is published.",
+      },
+      {
+        question: "How much do SEO, AEO and GEO services cost?",
+        answer:
+          "It depends on your website's condition, the number of pages and locations, and how competitive your market is. After a short discovery conversation and a site review, we share a clear monthly or project range before any work begins.",
+      },
+      {
+        question: "Do we need a new website to do this?",
+        answer:
+          "Not always. If your current site is reasonably fast and editable, we can improve it in place. If it is slow, hard to update or built in a way that blocks structured content, we will tell you plainly and show what a rebuild would change.",
+      },
+      {
+        question: "What will you report on each month?",
+        answer:
+          "We report on organic traffic, keyword and page rankings, enquiries and calls from search, local profile performance and where your brand is mentioned in AI answers, along with what we did and what we plan next.",
+      },
+    ],
+    updated: UPDATED,
+  },
+
+
+  // ───────────────────────── Google business profile ─────────────────────────
+
+    {
+    slug: "google-business-profile-management",
+    label: "Google Business Profile",
+    audience:
+      "Local businesses, service providers, clinics, restaurants, shops and multi-branch brands in Nigeria",
+    title: "Google Business Profile Setup & Management in Nigeria | codeAlchemy",
+    description:
+      "Google Business Profile setup, optimisation and management for Nigerian businesses: get verified, show up in Google Maps and local search, and turn views into calls and visits.",
+    h1: "Show up on Google Maps when customers search nearby.",
+    lede: "codeAlchemy sets up, verifies and manages Google Business Profiles for businesses in Nigeria. We make sure your details are accurate, your profile is complete and your reviews are handled well, so people searching for what you offer can find you, trust you and contact you in a few taps.",
+    scope:
+      "Profile setup and verification, optimisation, reviews management, posts and photos, website linking and monthly performance reporting",
+    needsHeading: "What a strong Google Business Profile needs.",
+    needs: [
+      {
+        title: "Be found in local searches",
+        text: "A Google Business Profile (GBP) is the free listing that appears in Google Maps and local search results. People search by place and need, such as “pharmacy near me” or “mechanic in Port Harcourt”, and an accurate, complete profile gives you a chance to appear.",
+      },
+      {
+        title: "Get verified and stay in control",
+        text: "Verification proves the business is yours and lets you manage what Google shows. Without it, details can be wrong, outdated or edited by others, and you cannot respond to customers.",
+      },
+      {
+        title: "Keep your details accurate everywhere",
+        text: "Name, address, phone number, opening hours and website should match across your profile, website and social pages. Inconsistent details confuse customers and weaken trust signals for search engines.",
+      },
+      {
+        title: "Earn and answer reviews",
+        text: "Reviews are often the deciding factor for local customers. A steady flow of genuine reviews, and thoughtful replies to all of them, shows that real people use your business and that you care about service.",
+      },
+      {
+        title: "Turn views into calls, directions and visits",
+        text: "Many people act straight from the profile. Clear categories, services, photos, hours and a working phone, WhatsApp or website link make the next step easy.",
+      },
+    ],
+    features: [
+      "Profile creation or claiming, with help through Google's verification process",
+      "Correct primary and secondary business categories chosen for how customers search",
+      "Complete business details: hours, special hours, phone, website, service areas and attributes",
+      "Services and products listed with clear descriptions",
+      "Service-area setup for businesses that travel to customers and prefer not to show a street address",
+      "Photo and logo guidance, plus uploads of storefront, interior, team and work samples",
+      "A review request process: shareable review link and QR code for your counter, receipts or WhatsApp",
+      "Review monitoring and professionally written replies, including to negative reviews",
+      "Regular posts and updates for offers, events, news and new services",
+      "Website and landing page alignment, so your profile links to a page that matches what people searched for",
+      "Multi-location management for branches, each with its own accurate profile",
+      "Monthly reporting on views, searches, calls, direction requests, website clicks and reviews",
+    ],
+    why: [
+      {
+        title: "Guideline-safe, so your profile stays live",
+        text: "Google suspends profiles for things like keyword-stuffed business names, fake reviews or incorrect addresses. We follow Google's guidelines so you are not putting your listing at risk for a short-term gain.",
+      },
+      {
+        title: "Connected to your website and wider search plan",
+        text: "Your profile works best when it links to a fast, clear website. Because we build sites and handle SEO, your profile, location pages and content all support each other.",
+      },
+      {
+        title: "Practical for Nigerian businesses",
+        text: "We understand informal addresses, landmark-based directions, service-area businesses and the importance of WhatsApp and phone calls, and we set profiles up to match how customers really contact you.",
+      },
+      {
+        title: "Genuine reviews only",
+        text: "We help you ask happy customers for reviews in a simple way. We never buy, fake or selectively gate reviews, because it breaks Google's rules and damages trust.",
+      },
+    ],
+    discovery: [
+      "Do you already have a Google Business Profile, and do you still have access to the Google account that owns it?",
+      "Do customers visit your location, do you travel to them, or both?",
+      "What are the main services or products people should find you for?",
+      "Do you have one location or several branches?",
+      "How do you currently get reviews, and who responds to them?",
+    ],
+    relatedCaseSlug: "forma-studio",
+    faqs: [
+      {
+        question: "What is a Google Business Profile?",
+        answer:
+          "A Google Business Profile is a free listing that shows your business in Google Search and Google Maps. It can display your name, address or service area, hours, phone number, website, photos, services and customer reviews, so people can find and contact you directly.",
+      },
+      {
+        question: "Is Google Business Profile free?",
+        answer:
+          "Yes. Creating and managing a profile costs nothing. You pay codeAlchemy only for the setup, optimisation and ongoing management work we do for you.",
+      },
+      {
+        question: "Can I have a profile if I don't have a shop or office?",
+        answer:
+          "Often yes. If you serve customers at their location, such as a plumber, caterer or photographer, you can set up a service-area business and choose not to show your address. Google's eligibility rules apply, and we will advise on what is allowed for your business.",
+      },
+      {
+        question: "How long does verification take?",
+        answer:
+          "It depends on the method Google offers for your business, which can include a video, phone call, email or postcard. Some are quick and others take days, and Google decides which is available. We guide you through each step and fix common reasons for rejection.",
+      },
+      {
+        question: "Can you guarantee we will appear at the top of Google Maps?",
+        answer:
+          "No. Google decides local rankings using relevance, distance and prominence, and the results vary by searcher and location. We improve what you can control, including complete details, correct categories, reviews and a strong website, and we report on real results such as calls and direction requests.",
+      },
+      {
+        question: "Can you remove a bad review?",
+        answer:
+          "Only reviews that break Google's policies, such as spam, fake reviews or abusive content, can be reported for removal, and Google makes the final decision. For genuine but negative reviews, we help you write a calm, professional reply, which is often what future customers notice.",
+      },
+      {
+        question: "What happens if my profile is suspended?",
+        answer:
+          "We find out why, correct the issue, such as an incorrect name, address or category, and submit a reinstatement request. Reinstatement is up to Google and is not guaranteed, which is why we set profiles up carefully from the start.",
+      },
+      {
+        question: "How much does Google Business Profile management cost?",
+        answer:
+          "It depends on the number of locations, the current state of your profile and how much ongoing work you need, such as review replies, posts and reporting. After a short discovery conversation we share a clear price before any work begins.",
+      },
+    ],
+    updated: UPDATED,
+  },
 ];
 
 export const getSolution = (slug: string) => SOLUTIONS.find((s) => s.slug === slug);

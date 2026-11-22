@@ -7,19 +7,31 @@ const explore = [
   { label: "Selected work", to: "/work" },
   { label: "Insights", to: "/insights" },
 ] as const;
+const solutions = [
+  { label: "Real estate", slug: "real-estate-website-design" },
+  { label: "Interior decor", slug: "interior-decor-website-design" },
+  { label: "E-commerce", slug: "e-commerce-website-development" },
+  { label: "Hotel", slug: "hotel-website-design" },
+  { label: "Hotel Management", slug: "hotel-management-system-development" },
+  { label: "Portfolio", slug: "portfolio-website-design" },
+  { label: "SEO, AEO, GEO", slug: "seo-aeo-geo-services" },
+  {
+    label: "Google Business Profile",
+    slug: "google-business-profile-management",
+  },
+] as const;
 
 const socials = [
-  { label: "Instagram", href: "#" },
+  { label: "Instagram", href: "https://www.instagram.com/codealchem.y?hvrq=ZjRjb3hkaGowYmFi&utm_source=qr" },
   { label: "LinkedIn", href: "#" },
-  { label: "Behance", href: "#" },
 ] as const;
 
 export default function Footer() {
   return (
-    <footer className="bg-[#E9F0E3] pb-8 pt-16 lg:pb-8 lg:pt-17.5 mt-10">
+    <footer className="bg-[#E9F0E3] pb-8 pt-16 lg:pb-8 lg:pt-17.5 ">
       <div className="mx-auto max-w-360 px-6 lg:px-20">
         {/* Top */}
-        <div className="grid gap-x-6 gap-y-10 grid-cols-2 lg:grid-cols-[553fr_244fr_244fr_239fr] lg:gap-x-0">
+        <div className="grid gap-x-6 gap-y-10 grid-cols-2 lg:grid-cols-[553fr_244fr_244fr_230fr_230fr] lg:gap-x-0">
           {/* Tagline */}
           <div className="col-span-2 lg:col-span-1">
             <h2 className="text-[20px]  text-[#123D2B] lg:text-[36px] lg:leading-11">
@@ -42,6 +54,24 @@ export default function Footer() {
                   <Link
                     to={item.to}
 
+                    className="transition-opacity hover:opacity-60"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="font-montserrat text-[11px] uppercase tracking-[1px] text-[#647466] lg:text-[10px]">
+              Solutions
+            </p>
+            <ul className="mt-4 flex flex-col gap-3.5 font-montserrat text-base text-[#123D2B] lg:mt-3.5 lg:gap-3 lg:text-sm">
+              {solutions.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    to="/solutions/$slug"
+                    params={{ slug: item.slug }}
                     className="transition-opacity hover:opacity-60"
                   >
                     {item.label}
@@ -109,7 +139,7 @@ export default function Footer() {
         <div className="mt-12 flex flex-col gap-5 border-t border-[#CFDAC8] pt-7 font-montserrat text-xs text-[#647466] lg:mt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-0 lg:pt-6 lg:text-[11px]">
           <p>© 2026 codeAlchemy. Crafted with intention.</p>
 
-          <div className="flex items-center gap-6 lg:gap-7">
+          {/* <div className="flex items-center gap-6 lg:gap-7">
             <a href="/privacy" className="transition-opacity hover:opacity-60">
               Privacy policy
             </a>
@@ -117,7 +147,7 @@ export default function Footer() {
               <span className="lg:hidden">Terms & conditions</span>
               <span className="hidden lg:inline">Terms of use</span>
             </a>
-          </div>
+          </div> */}
 
           <button
             type="button"
