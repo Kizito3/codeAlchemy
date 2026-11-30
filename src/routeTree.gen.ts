@@ -20,6 +20,8 @@ import { Route as InsightsIndexRouteImport } from './routes/insights/index'
 import { Route as InsightsSlugRouteImport } from './routes/insights/$slug'
 import { Route as SolutionsIndexRouteImport } from './routes/solutions/index'
 import { Route as SolutionsSlugRouteImport } from './routes/solutions/$slug'
+import { Route as WebDesignerInIndexRouteImport } from './routes/web-designer-in/index'
+import { Route as WebDesignerInCityRouteImport } from './routes/web-designer-in/$city'
 import { Route as WorkIndexRouteImport } from './routes/work/index'
 import { Route as WorkSlugRouteImport } from './routes/work/$slug'
 import { Route as DashboardPostsIndexRouteImport } from './routes/dashboard/posts/index'
@@ -85,6 +87,16 @@ const SolutionsSlugRoute = SolutionsSlugRouteImport.update({
   path: '/solutions/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WebDesignerInIndexRoute = WebDesignerInIndexRouteImport.update({
+  id: '/web-designer-in/',
+  path: '/web-designer-in/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDesignerInCityRoute = WebDesignerInCityRouteImport.update({
+  id: '/web-designer-in/$city',
+  path: '/web-designer-in/$city',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkIndexRoute = WorkIndexRouteImport.update({
   id: '/work/',
   path: '/work/',
@@ -140,11 +152,13 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/web-designer-in/$city': typeof WebDesignerInCityRoute
   '/work/$slug': typeof WorkSlugRoute
   '/contact/': typeof ContactIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
+  '/web-designer-in/': typeof WebDesignerInIndexRoute
   '/work/': typeof WorkIndexRoute
   '/dashboard/posts/$id': typeof DashboardPostsIdRoute
   '/dashboard/posts/new': typeof DashboardPostsNewRoute
@@ -161,11 +175,13 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/web-designer-in/$city': typeof WebDesignerInCityRoute
   '/work/$slug': typeof WorkSlugRoute
   '/contact': typeof ContactIndexRoute
   '/dashboard': typeof DashboardIndexRoute
   '/insights': typeof InsightsIndexRoute
   '/solutions': typeof SolutionsIndexRoute
+  '/web-designer-in': typeof WebDesignerInIndexRoute
   '/work': typeof WorkIndexRoute
   '/dashboard/posts/$id': typeof DashboardPostsIdRoute
   '/dashboard/posts/new': typeof DashboardPostsNewRoute
@@ -184,11 +200,13 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/insights/$slug': typeof InsightsSlugRoute
   '/solutions/$slug': typeof SolutionsSlugRoute
+  '/web-designer-in/$city': typeof WebDesignerInCityRoute
   '/work/$slug': typeof WorkSlugRoute
   '/contact/': typeof ContactIndexRoute
   '/dashboard/': typeof DashboardIndexRoute
   '/insights/': typeof InsightsIndexRoute
   '/solutions/': typeof SolutionsIndexRoute
+  '/web-designer-in/': typeof WebDesignerInIndexRoute
   '/work/': typeof WorkIndexRoute
   '/dashboard/posts/$id': typeof DashboardPostsIdRoute
   '/dashboard/posts/new': typeof DashboardPostsNewRoute
@@ -208,11 +226,13 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/insights/$slug'
     | '/solutions/$slug'
+    | '/web-designer-in/$city'
     | '/work/$slug'
     | '/contact/'
     | '/dashboard/'
     | '/insights/'
     | '/solutions/'
+    | '/web-designer-in/'
     | '/work/'
     | '/dashboard/posts/$id'
     | '/dashboard/posts/new'
@@ -229,11 +249,13 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/insights/$slug'
     | '/solutions/$slug'
+    | '/web-designer-in/$city'
     | '/work/$slug'
     | '/contact'
     | '/dashboard'
     | '/insights'
     | '/solutions'
+    | '/web-designer-in'
     | '/work'
     | '/dashboard/posts/$id'
     | '/dashboard/posts/new'
@@ -251,11 +273,13 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/insights/$slug'
     | '/solutions/$slug'
+    | '/web-designer-in/$city'
     | '/work/$slug'
     | '/contact/'
     | '/dashboard/'
     | '/insights/'
     | '/solutions/'
+    | '/web-designer-in/'
     | '/work/'
     | '/dashboard/posts/$id'
     | '/dashboard/posts/new'
@@ -274,10 +298,12 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   InsightsSlugRoute: typeof InsightsSlugRoute
   SolutionsSlugRoute: typeof SolutionsSlugRoute
+  WebDesignerInCityRoute: typeof WebDesignerInCityRoute
   WorkSlugRoute: typeof WorkSlugRoute
   ContactIndexRoute: typeof ContactIndexRoute
   InsightsIndexRoute: typeof InsightsIndexRoute
   SolutionsIndexRoute: typeof SolutionsIndexRoute
+  WebDesignerInIndexRoute: typeof WebDesignerInIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
 
@@ -358,6 +384,20 @@ declare module '@tanstack/react-router' {
       path: '/solutions/$slug'
       fullPath: '/solutions/$slug'
       preLoaderRoute: typeof SolutionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-designer-in/': {
+      id: '/web-designer-in/'
+      path: '/web-designer-in'
+      fullPath: '/web-designer-in/'
+      preLoaderRoute: typeof WebDesignerInIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-designer-in/$city': {
+      id: '/web-designer-in/$city'
+      path: '/web-designer-in/$city'
+      fullPath: '/web-designer-in/$city'
+      preLoaderRoute: typeof WebDesignerInCityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/': {
@@ -460,10 +500,12 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   InsightsSlugRoute: InsightsSlugRoute,
   SolutionsSlugRoute: SolutionsSlugRoute,
+  WebDesignerInCityRoute: WebDesignerInCityRoute,
   WorkSlugRoute: WorkSlugRoute,
   ContactIndexRoute: ContactIndexRoute,
   InsightsIndexRoute: InsightsIndexRoute,
   SolutionsIndexRoute: SolutionsIndexRoute,
+  WebDesignerInIndexRoute: WebDesignerInIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
 }
 export const routeTree = rootRouteImport

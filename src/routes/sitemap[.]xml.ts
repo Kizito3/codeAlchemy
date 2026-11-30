@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE_URL } from "@/lib/seo";
 import { SOLUTIONS } from "@/content/solutions";
+import { LOCATIONS } from "@/content/locations";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -26,13 +27,25 @@ export const Route = createFileRoute("/sitemap.xml")({
           return new Response("Sitemap data error", { status: 500 });
         }
 
-        const staticPages = ["/", "/about", "/work", "/insights", "/solutions", "/contact"];
+        const staticPages = [
+          "/",
+          "/about",
+          "/work",
+          "/insights",
+          "/solutions",
+          "/web-designer-in",
+          "/contact",
+        ];
 
         const urls = [
           ...staticPages.map((path) => ({ loc: `${SITE_URL}${path}`, lastmod: null as string | null })),
           ...projects.map((p) => ({ loc: `${SITE_URL}/work/${p.slug}`, lastmod: day(p.updatedAt) })),
           ...posts.map((p) => ({ loc: `${SITE_URL}/insights/${p.slug}`, lastmod: day(p.updatedAt) })),
           ...SOLUTIONS.map((s) => ({ loc: `${SITE_URL}/solutions/${s.slug}`, lastmod: day(s.updated) })),
+          ...LOCATIONS.map((l) => ({
+            loc: `${SITE_URL}/web-designer-in/${l.slug}`,
+            lastmod: day(l.updated),
+          })),
         ];
 
         const xml = `<?xml version="1.0" encoding="UTF-8"?>

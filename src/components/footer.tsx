@@ -1,16 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { LOCATIONS } from "#/content/locations";
 
 const explore = [
   { label: "Studio", to: "/about" },
   { label: "Solutions", to: "/solutions" },
+  { label: "Locations", to: "/web-designer-in" },
   { label: "Selected work", to: "/work" },
   { label: "Insights", to: "/insights" },
 ] as const;
 const solutions = [
   { label: "Real estate", slug: "real-estate-website-design" },
   { label: "Interior decor", slug: "interior-decor-website-design" },
-  { label: "E-commerce", slug: "e-commerce-website-development" },
+  { label: "E-commerce", slug: "ecommerce-website-development" },
   { label: "Hotel", slug: "hotel-website-design" },
   { label: "Hotel Management", slug: "hotel-management-system-development" },
   { label: "Portfolio", slug: "portfolio-website-design" },
@@ -124,6 +126,26 @@ export default function Footer() {
               </Link>
             </div>
           </div>
+        </div>
+
+        {/* Locations */}
+        <div className="mt-12 border-t border-[#CFDAC8] pt-6 lg:mt-14">
+          <p className="font-montserrat text-[11px] uppercase tracking-[1px] text-[#647466] lg:text-[10px]">
+            Web design across Nigeria
+          </p>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2.5 font-montserrat text-sm text-[#123D2B] lg:text-xs">
+            {LOCATIONS.map((l) => (
+              <li key={l.slug}>
+                <Link
+                  to="/web-designer-in/$city"
+                  params={{ city: l.slug }}
+                  className="transition-opacity hover:opacity-60"
+                >
+                  {l.city}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Large logo */}

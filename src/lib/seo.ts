@@ -420,3 +420,112 @@ export function contactJsonLd(p: {
     ],
   };
 }
+
+export function locationJsonLd(p: {
+  name: string;
+  city: string;
+  state: string;
+  description: string;
+  path: string;
+  dateModified: string;
+  faqs: readonly { question: string; answer: string }[];
+}) {
+  const url = `${SITE_URL}${p.path}`;
+  const orgId = `${SITE_URL}/#organization`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: p.name,
+        description: p.description,
+        dateModified: p.dateModified,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: { "@id": `${url}#service` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Locations", item: `${SITE_URL}/web-designer-in` },
+          { "@type": "ListItem", position: 3, name: p.city, item: url },
+        ],
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: p.name,
+        description: p.description,
+        url,
+        serviceType: "Web design and development",
+        provider: { "@id": orgId },
+        areaServed: {
+          "@type": "City",
+          name: p.city,
+          containedInPlace: {
+            "@type": "AdministrativeArea",
+            name: p.state,
+            containedInPlace: { "@type": "Country", name: "Nigeria" },
+          },
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: p.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
+      },
+    ],
+  };
+}
+
+export function locationsHubJsonLd(p: {
+  title: string;
+  description: string;
+  path: string;
+  locations: readonly { slug: string; city: string }[];
+}) {
+  const url = `${SITE_URL}${p.path}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: p.title,
+        description: p.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        mainEntity: { "@id": `${url}#list` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Locations", item: url },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${url}#list`,
+        itemListElement: p.locations.map((l, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${SITE_URL}/web-designer-in/${l.slug}`,
+          name: `Web designer in ${l.city}`,
+        })),
+      },
+    ],
+  };
+}
