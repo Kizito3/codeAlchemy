@@ -1,10 +1,17 @@
 import type { Faq } from "#/content/about";
+import { NORTH_CENTRAL } from "#/content/locations-data/north-central";
+import { NORTH_EAST } from "#/content/locations-data/north-east";
+import { NORTH_WEST } from "#/content/locations-data/north-west";
+import { SOUTH_EAST } from "#/content/locations-data/south-east";
+import { SOUTH_SOUTH } from "#/content/locations-data/south-south";
+import { SOUTH_WEST } from "#/content/locations-data/south-west";
 
 export type Region =
   | "South East"
   | "South South"
   | "South West"
   | "North Central"
+  | "North West"
   | "North East";
 
 export type Location = {
@@ -38,10 +45,11 @@ export const REGION_ORDER: Region[] = [
   "South South",
   "South West",
   "North Central",
+  "North West",
   "North East",
 ];
 
-export const LOCATIONS: Location[] = [
+const CORE_LOCATIONS: Location[] = [
   // ───────────────────────── Owerri ─────────────────────────
   {
     slug: "owerri",
@@ -622,6 +630,39 @@ export const LOCATIONS: Location[] = [
     updated: UPDATED,
   },
 ];
+
+// Every state is represented by its capital city, plus the extra cities above
+// (Aba, Port Harcourt, Lagos, Abuja and so on). The regional files live in
+// content/locations-data/.
+export const LOCATIONS: Location[] = [
+  ...CORE_LOCATIONS,
+  ...SOUTH_EAST,
+  ...SOUTH_SOUTH,
+  ...SOUTH_WEST,
+  ...NORTH_CENTRAL,
+  ...NORTH_WEST,
+  ...NORTH_EAST,
+];
+
+// Cities linked from the site-wide footer. The /web-designer-in hub page links to all of them.
+export const FOOTER_LOCATION_SLUGS = [
+  "owerri",
+  "port-harcourt",
+  "lagos",
+  "abuja",
+  "enugu",
+  "aba",
+  "uyo",
+  "kano",
+  "ibadan",
+  "kaduna",
+  "benin-city",
+  "calabar",
+];
+
+export const FOOTER_LOCATIONS: Location[] = FOOTER_LOCATION_SLUGS.map((slug) =>
+  LOCATIONS.find((l) => l.slug === slug),
+).filter((l): l is Location => Boolean(l));
 
 export const getLocation = (slug: string) =>
   LOCATIONS.find((l) => l.slug === slug);
