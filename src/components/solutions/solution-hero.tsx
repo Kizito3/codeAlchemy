@@ -34,17 +34,17 @@ export default function SolutionHero({ solution }: { solution: Solution }) {
           </ol>
         </nav>
 
-        <Eyebrow className="mt-8 lg:mt-9">Solutions / {solution.label}</Eyebrow>
+        <Eyebrow onLoad className="mt-8 lg:mt-9">Solutions / {solution.label}</Eyebrow>
 
-        <h1 className="mt-6 max-w-250 text-[44px] leading-12 text-[#123D2B] lg:mt-7 lg:text-[80px] lg:leading-22">
+        <h1 style={{ "--reveal-delay": "80ms" } as React.CSSProperties} className="mt-6 max-w-250 text-[44px] leading-12 text-[#123D2B] lg:mt-7 lg:text-[80px] lg:leading-22 reveal-load">
           {solution.h1}
         </h1>
 
-        <p className="mt-6 max-w-3xl font-montserrat text-lg leading-7 text-[#123D2B] lg:mt-8 lg:text-[22px] lg:leading-8">
+        <p style={{ "--reveal-delay": "160ms" } as React.CSSProperties} className="mt-6 max-w-3xl font-montserrat text-lg leading-7 text-[#123D2B] lg:mt-8 lg:text-[22px] lg:leading-8 reveal-load">
           {solution.lede}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <div style={{ "--reveal-delay": "240ms" } as React.CSSProperties} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 reveal-load">
           <Link
             to="/"
             hash="contact"
@@ -61,7 +61,7 @@ export default function SolutionHero({ solution }: { solution: Solution }) {
           </Link>
         </div>
 
-        <dl className="mt-10 grid gap-6 border-y border-[#CFDAC8] py-6 font-montserrat sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
+        <dl style={{ "--reveal-delay": "320ms" } as React.CSSProperties} className="mt-10 grid gap-6 border-y border-[#CFDAC8] py-6 font-montserrat sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 reveal-load">
           {facts.map((fact) => (
             <div key={fact.label}>
               <dt className="text-[11px] uppercase tracking-[1px] text-[#647466]">{fact.label}</dt>

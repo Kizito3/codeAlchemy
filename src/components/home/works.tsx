@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
@@ -48,35 +49,35 @@ export default function WorkSection({ projects }: { projects: WorkProject[] }) {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="flex items-center gap-2.5 font-montserrat">
+            <Reveal className="flex items-center gap-2.5 font-montserrat">
               <span className="size-1.5 bg-[#197044]"></span>
               <p className="text-[11px] uppercase tracking-[1px] text-[#197044]">
                 03 / Selected explorations
               </p>
-            </div>
-            <h2 className="mt-8 text-[44px] leading-12 text-[#19382B] lg:mt-6 lg:text-[56px] lg:leading-15">
+            </Reveal>
+            <Reveal as="h2" delay={80} className="mt-8 text-[44px] leading-12 text-[#19382B] lg:mt-6 lg:text-[56px] lg:leading-15">
               Made with intention.
-            </h2>
+            </Reveal>
           </div>
 
-          <div className="mt-8 lg:mt-0 lg:w-87.5 lg:pb-1">
+          <Reveal delay={160} className="mt-8 lg:mt-0 lg:w-87.5 lg:pb-1">
             <p className="font-montserrat text-base leading-7 text-[#647466]">
               Different worlds. The same attention to detail.
             </p>
             <p className="mt-8.5 font-montserrat text-xs leading-4 text-[#197044] lg:mt-2.5">
               Independent concepts · Imagined brands, real craft
             </p>
-          </div>
+          </Reveal>
         </div>
 
         {/* Projects */}
         <ul className="mt-8 grid gap-y-8.5 lg:mt-12 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-12.5">
-          {projects.map((project) => {
+          {projects.map((project, index) => {
             const desktopSrc = project.image ?? project.mobileImage;
             const mobileSrc = project.mobileImage ?? project.image;
 
             return (
-              <li key={project.id} className={project.featured ? "lg:col-span-2" : ""}>
+              <Reveal as="li" delay={(index % 2) * 100} key={project.id} className={project.featured ? "lg:col-span-2" : ""}>
                 <CardShell project={project}>
                   {/* Coloured frame */}
                   <div
@@ -110,13 +111,13 @@ export default function WorkSection({ projects }: { projects: WorkProject[] }) {
                     </span>
                   </div>
                 </CardShell>
-              </li>
+              </Reveal>
             );
           })}
         </ul>
 
         {/* CTA */}
-        <div className="mt-8.5 flex justify-center lg:mt-12.5">
+        <Reveal className="mt-8.5 flex justify-center lg:mt-12.5">
           <Link
             to="/contact"
             className="flex h-13 w-full items-center justify-between rounded-[3px] border border-[#CCD7C6] pl-5.75 pr-6 font-montserrat text-[13px] text-[#19382B] transition-colors hover:bg-[#F5F7EF] lg:w-auto lg:gap-8"
@@ -124,7 +125,7 @@ export default function WorkSection({ projects }: { projects: WorkProject[] }) {
             Have something in mind? Let’s make it.
             <ArrowUpRight className="size-4 shrink-0" strokeWidth={1.5} />
           </Link>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

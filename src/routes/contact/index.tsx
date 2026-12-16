@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ORG } from "#/content/about";
 import ContactSection from "#/components/home/contact";
@@ -52,8 +53,8 @@ function ContactPage() {
       <section className="bg-[#E9F0E3] py-12 lg:py-16">
         <div className="mx-auto max-w-360 px-6 lg:px-20">
           <dl className="grid gap-6 font-montserrat sm:grid-cols-3">
-            {details.map((item) => (
-              <div key={item.label}>
+            {details.map((item, index) => (
+              <Reveal delay={(index % 3) * 100} key={item.label}>
                 <dt className="text-[11px] uppercase tracking-[1px] text-[#647466]">
                   {item.label}
                 </dt>
@@ -66,7 +67,7 @@ function ContactPage() {
                     item.value
                   )}
                 </dd>
-              </div>
+              </Reveal>
             ))}
           </dl>
         </div>

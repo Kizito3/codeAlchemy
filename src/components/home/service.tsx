@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
@@ -39,36 +40,36 @@ export default function ServicesSection() {
         <div className="grid lg:grid-cols-[520fr_760fr]">
           {/* Left: intro */}
           <div>
-            <div className="flex items-center gap-2.5 font-montserrat">
+            <Reveal className="flex items-center gap-2.5 font-montserrat">
               <span className="size-1.5 bg-[#D5E6B8]"></span>
               <p className="text-[11px] uppercase tracking-[1px] text-[#D5E6B8]">
                 02 / What we do
               </p>
-            </div>
+            </Reveal>
 
-            <h2 className="mt-6 max-w-md text-[44px] leading-12 text-[#F5F7EF] lg:mt-7 lg:text-[64px] lg:leading-16.5">
+            <Reveal as="h2" delay={80} className="mt-6 max-w-md text-[44px] leading-12 text-[#F5F7EF] lg:mt-7 lg:text-[64px] lg:leading-16.5">
               The right mix. From idea to impact.
-            </h2>
+            </Reveal>
 
-            <p className="mt-7 max-w-sm font-montserrat text-base leading-6.75 text-[#B8C4BB] lg:mt-8">
+            <Reveal as="p" delay={160} className="mt-7 max-w-sm font-montserrat text-base leading-6.75 text-[#B8C4BB] lg:mt-8">
               One connected team, from the big picture to the smallest
               interaction. Bring us in for a fresh start, a thoughtful
               refresh, or the next chapter.
-            </p>
+            </Reveal>
 
-            <Link
+            <Reveal as={Link} delay={240}
               to="/about"
               className="mt-8 inline-flex h-13 items-center gap-8 rounded-[3px] bg-[#D5E6B8] pl-5.75 pr-6 font-montserrat text-[13px] text-[#0A2B20] transition-colors hover:bg-[#E2EFCB]"
             >
               Find your starting point
               <ArrowUpRight className="size-4" strokeWidth={1.5} />
-            </Link>
+            </Reveal>
           </div>
 
           {/* Right: services list */}
           <ul className="mt-8 lg:mt-0">
             {services.map((service) => (
-              <li
+              <Reveal as="li"
                 key={service.number}
                 className="border-t border-[#25453A] pb-7 pt-7 lg:pb-8 lg:pt-6"
               >
@@ -97,7 +98,7 @@ export default function ServicesSection() {
                     </span>
                   ))}
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

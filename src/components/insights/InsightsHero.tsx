@@ -14,12 +14,12 @@ export default function InsightsHero() {
           </ol>
         </nav>
 
-        <div className="mt-8 flex items-center gap-2.5 font-montserrat lg:mt-9">
+        <div className="mt-8 flex items-center gap-2.5 font-montserrat lg:mt-9 reveal-load">
           <span className="size-1.5 bg-[#197044]"></span>
           <p className="text-[11px] uppercase tracking-[1px] text-[#197044]">The journal</p>
         </div>
 
-        <h1 className="mt-6 max-w-250 text-[44px] leading-12 text-[#123D2B] lg:mt-7 lg:text-[88px] lg:leading-24">
+        <h1 style={{ "--reveal-delay": "80ms" } as React.CSSProperties} className="mt-6 max-w-250 text-[44px] leading-12 text-[#123D2B] lg:mt-7 lg:text-[88px] lg:leading-24 reveal-load">
           Insights on web design, development and strategy.
         </h1>
 

@@ -7,7 +7,7 @@ export default function HeroSection() {
   return (
     <section className="bg-[#E9F0E3] px-6 pt-10 pb-10 lg:bg-[#F5F7EF] lg:p-6 lg:pt-12">
       <div className="mx-auto max-w-7xl lg:px-10">
-        <div className="flex items-center gap-2 text-[13px] font-montserrat text-[#19382B]">
+        <div className="flex items-center gap-2 text-[13px] font-montserrat text-[#19382B] reveal-load">
           <p className="h-2 w-2 bg-[#19382B]"></p>
           <p className="uppercase text-[#197044] text-[9px] tracking-[1px] lg:text-xs">
             {" "}
@@ -17,17 +17,17 @@ export default function HeroSection() {
 
         <div className="mt-8 mb-7 flex flex-col gap-6 lg:my-8 lg:flex-row lg:items-center lg:justify-between lg:gap-2">
           <div className="lg:w-223">
-            <h1 className="text-[56px] leading-14.25 text-[#123D2B] lg:text-[91px] lg:leading-25">
+            <h1 style={{ "--reveal-delay": "80ms" } as React.CSSProperties} className="text-[56px] leading-14.25 text-[#123D2B] lg:text-[91px] lg:leading-25 reveal-load">
               <span className="lg:block">A little alchemy.</span>{" "}
               <span className="lg:block">A lasting impression.</span>
             </h1>
           </div>
           <div className="lg:w-97">
-            <p className="font-montserrat text-base leading-7 text-[#647466] lg:leading-6">
+            <p style={{ "--reveal-delay": "160ms" } as React.CSSProperties} className="font-montserrat text-base leading-7 text-[#647466] lg:leading-6 reveal-load">
               We turn ambitious ideas into distinctive digital experiences.
               Beautifully designed. Thoughtfully built. Ready to grow.
             </p>
-            <Link to="/work" >
+            <Link style={{ "--reveal-delay": "240ms" } as React.CSSProperties} className="reveal-load" to="/work" >
             <Button
               variant="app"
               className="h-13 cursor-pointer px-5.75 font-montserrat mt-6.5 lg:mt-5.5"
@@ -41,10 +41,10 @@ export default function HeroSection() {
         </div>
 
         <div>
-          <img
+          <img style={{ "--reveal-delay": "320ms" } as React.CSSProperties}
             src={Hero}
             alt=""
-            className="aspect-342/330 w-full object-cover lg:aspect-auto"
+            className="aspect-342/330 w-full object-cover lg:aspect-auto reveal-load"
           />
         </div>
 

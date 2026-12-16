@@ -12,6 +12,7 @@ import { getCaseStudyList } from "#/functions/projects";
 import { seoHead, serviceJsonLd } from "#/lib/seo";
 
 export const Route = createFileRoute("/solutions/$slug")({
+  remountDeps: ({ params }) => params,
   loader: async ({ params }) => {
     const solution = getSolution(params.slug);
     if (!solution) throw notFound();

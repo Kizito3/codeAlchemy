@@ -6,6 +6,7 @@ import { getPostPage } from "#/functions/posts";
 import { articleJsonLd, clamp, seoHead, SITE_NAME } from "#/lib/seo";
 
 export const Route = createFileRoute("/insights/$slug")({
+  remountDeps: ({ params }) => params,
   loader: ({ params }) => getPostPage({ data: params.slug }),
   head: ({ loaderData, params }) => {
     if (!loaderData) return {};

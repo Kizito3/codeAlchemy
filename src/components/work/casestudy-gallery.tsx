@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 export default function CaseStudyGallery({
   images,
   title,
@@ -14,7 +15,7 @@ export default function CaseStudyGallery({
           {images.map((src, i) => {
             const wide = i % 3 === 0;
             return (
-              <li key={src} className={wide ? "md:col-span-2" : ""}>
+              <Reveal as="li" delay={(i % 2) * 100} key={src} className={wide ? "md:col-span-2" : ""}>
                 <img
                   src={src}
                   alt={`${title} design detail ${i + 1}`}
@@ -22,7 +23,7 @@ export default function CaseStudyGallery({
                   decoding="async"
                   className={`w-full object-cover ${wide ? "aspect-video" : "aspect-4/3"}`}
                 />
-              </li>
+              </Reveal>
             );
           })}
         </ul>

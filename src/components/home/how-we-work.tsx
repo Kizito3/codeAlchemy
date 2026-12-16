@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 const steps = [
   {
     number: "01",
@@ -36,27 +37,27 @@ export default function ProcessSection() {
         {/* Header */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
           <div className="lg:max-w-175">
-            <div className="flex items-center gap-2.5 font-montserrat">
+            <Reveal className="flex items-center gap-2.5 font-montserrat">
               <span className="size-1.5 bg-[#197044]"></span>
               <p className="text-[11px] uppercase tracking-[1px] text-[#197044]">
                 04 / How we work
               </p>
-            </div>
-            <h2 className="mt-6 text-[44px] leading-12 text-[#19382B] lg:mt-5 lg:text-[60px] lg:leading-16">
+            </Reveal>
+            <Reveal as="h2" delay={80} className="mt-6 text-[44px] leading-12 text-[#19382B] lg:mt-5 lg:text-[60px] lg:leading-16">
               Good things don’t happen by accident.
-            </h2>
+            </Reveal>
           </div>
 
-          <p className="font-montserrat text-base leading-6.75 text-[#647466] lg:w-110 lg:pb-1">
+          <Reveal as="p" delay={160} className="font-montserrat text-base leading-6.75 text-[#647466] lg:w-110 lg:pb-1">
             A clear process. An open conversation. Room for the unexpected.
             You’ll always know where we are, and what comes next.
-          </p>
+          </Reveal>
         </div>
 
         {/* Steps */}
         <ol className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
-          {steps.map((step) => (
-            <li key={step.number} className="border-t border-[#D5DCCF] pt-8">
+          {steps.map((step, index) => (
+            <Reveal as="li" delay={(index % 4) * 100} key={step.number} className="border-t border-[#D5DCCF] pt-8">
               <span className="block text-[44px] leading-12 text-[#197044] lg:text-5xl">
                 {step.number}
               </span>
@@ -69,7 +70,7 @@ export default function ProcessSection() {
               <p className="mt-5 font-montserrat text-[11px] uppercase tracking-[1px] text-[#197044]">
                 {step.tag}
               </p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

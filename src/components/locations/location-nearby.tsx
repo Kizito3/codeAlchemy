@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import Eyebrow from "#/components/about/eyebrow";
@@ -14,11 +15,11 @@ export default function LocationNearby({ location }: { location: Location }) {
     <section className="bg-white py-16 lg:py-24">
       <div className="mx-auto max-w-360 px-6 lg:px-20">
         <Eyebrow>Also serving</Eyebrow>
-        <h2 className="mt-6 max-w-3xl text-[36px] leading-10 text-[#19382B] lg:text-[44px] lg:leading-12">
+        <Reveal as="h2" delay={80} className="mt-6 max-w-3xl text-[36px] leading-10 text-[#19382B] lg:text-[44px] lg:leading-12">
           Working with businesses across Nigeria.
-        </h2>
+        </Reveal>
 
-        <ul className="mt-8 divide-y divide-[#E3EADD] border-y border-[#E3EADD]">
+        <Reveal as="ul" delay={160} className="mt-8 divide-y divide-[#E3EADD] border-y border-[#E3EADD]">
           {related.map((l) => (
             <li key={l.slug}>
               <Link
@@ -41,7 +42,7 @@ export default function LocationNearby({ location }: { location: Location }) {
               </Link>
             </li>
           ))}
-        </ul>
+        </Reveal>
 
         <Link
           to="/web-designer-in"

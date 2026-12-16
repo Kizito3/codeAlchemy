@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { INTRO } from "#/content/about";
 import Eyebrow from "./eyebrow";
 
@@ -8,12 +9,12 @@ export default function AboutIntro() {
         <div className="grid gap-8 lg:grid-cols-[5fr_11fr] lg:gap-0">
           <div>
             <Eyebrow>Who we are</Eyebrow>
-            <h2 className="mt-6 text-[44px] leading-12 text-[#19382B] lg:mt-7 lg:text-[60px] lg:leading-16">
+            <Reveal as="h2" delay={80} className="mt-6 text-[44px] leading-12 text-[#19382B] lg:mt-7 lg:text-[60px] lg:leading-16">
               Who we are.
-            </h2>
+            </Reveal>
           </div>
 
-          <div className="max-w-190 font-montserrat">
+          <Reveal delay={160} className="max-w-190 font-montserrat">
             {INTRO.map((paragraph, i) => (
               <p
                 key={i}
@@ -26,7 +27,7 @@ export default function AboutIntro() {
                 {paragraph}
               </p>
             ))}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

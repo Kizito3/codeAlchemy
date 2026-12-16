@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
@@ -126,22 +127,22 @@ export default function ContactSection({
         <div className="grid gap-14 lg:grid-cols-[448px_1fr] lg:gap-x-28">
           {/* Left: intro */}
           <div>
-            <div className="flex items-center gap-2.5 font-montserrat">
+            <Reveal className="flex items-center gap-2.5 font-montserrat">
               <span className="size-1.5 bg-[#D5E6B8]"></span>
               <p className="text-[11px] uppercase tracking-[1px] text-[#D5E6B8]">
                 {eyebrow}
               </p>
-            </div>
+            </Reveal>
 
             <Heading className="mt-6 text-[44px] leading-12 text-[#F5F7EF] lg:mt-7 lg:text-[64px] lg:leading-18.5">
               Your next chapter starts with hello.
             </Heading>
 
-            <p className="mt-6 font-montserrat text-base leading-6.75 text-[#B8C4BB] lg:mt-8">
+            <Reveal as="p" delay={160} className="mt-6 font-montserrat text-base leading-6.75 text-[#B8C4BB] lg:mt-8">
               Have a new idea, an ambitious brief, or a website that no longer
               feels like you? Tell us a little about it. We’ll take it from
               there.
-            </p>
+            </Reveal>
 
             {/* <div className="mt-8 border-y border-[#25453A] py-6 lg:mt-10">
               <p className="font-montserrat text-[11px] uppercase text-[#B8C4BB]">
@@ -159,7 +160,7 @@ export default function ContactSection({
               </a>
             </div> */}
 
-            <div className="mt-8">
+            <Reveal delay={240} className="mt-8">
               <p className="font-montserrat text-xs uppercase tracking-[0.5px] text-[#F5F7EF]">
                 What happens next
               </p>
@@ -173,11 +174,11 @@ export default function ContactSection({
                   </li>
                 ))}
               </ol>
-            </div>
+            </Reveal>
           </div>
 
           {/* Right: form */}
-          <form onSubmit={handleSubmit} className="relative">
+          <Reveal as="form" delay={120} onSubmit={handleSubmit} className="relative">
             {/* Spam trap: hidden from people, bots tend to fill it */}
             <div
               aria-hidden="true"
@@ -413,7 +414,7 @@ export default function ContactSection({
               )}
               {error && <p className="text-[#F0A4A4]">{error}</p>}
             </div>
-          </form>
+          </Reveal>
         </div>
       </div>
     </section>

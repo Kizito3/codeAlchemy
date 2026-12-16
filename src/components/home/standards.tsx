@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { Accessibility, Sprout, Zap } from "lucide-react";
 
 const standards = [
@@ -28,28 +29,28 @@ export default function StandardsSection() {
         <div className="grid gap-12 lg:grid-cols-[620fr_660fr] lg:gap-0">
           {/* Left: intro */}
           <div>
-            <div className="flex items-center gap-2.5 font-montserrat">
+            <Reveal className="flex items-center gap-2.5 font-montserrat">
               <span className="size-1.5 bg-[#197044]"></span>
               <p className="text-[11px] uppercase tracking-[1px] text-[#197044]">
                 05 / Beyond the beautiful
               </p>
-            </div>
+            </Reveal>
 
-            <h2 className="mt-6 text-[44px] leading-12 text-[#19382B] lg:mt-7 lg:text-[60px] lg:leading-16">
+            <Reveal as="h2" delay={80} className="mt-6 text-[44px] leading-12 text-[#19382B] lg:mt-7 lg:text-[60px] lg:leading-16">
               Built to feel right. And work hard.
-            </h2>
+            </Reveal>
 
-            <p className="mt-6 max-w-130 font-montserrat text-base leading-6.75 text-[#647466] lg:mt-7">
+            <Reveal as="p" delay={160} className="mt-6 max-w-130 font-montserrat text-base leading-6.75 text-[#647466] lg:mt-7">
               A website should do more than make a first impression. Our
               measure of good design is how well it serves the people who use
               it.
-            </p>
+            </Reveal>
           </div>
 
           {/* Right: standards */}
           <ul className="flex flex-col gap-8 lg:gap-7.5">
             {standards.map((item) => (
-              <li key={item.title} className="flex items-start gap-5.5">
+              <Reveal as="li" key={item.title} className="flex items-start gap-5.5">
                 <span className="flex size-11 shrink-0 items-center justify-center border border-[#C5D2BA] bg-[#E3ECDA] text-[#197044]">
                   <item.icon className="size-5" strokeWidth={1.25} />
                 </span>
@@ -61,7 +62,7 @@ export default function StandardsSection() {
                     {item.description}
                   </p>
                 </div>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

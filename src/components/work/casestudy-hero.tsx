@@ -30,14 +30,14 @@ export default function CaseStudyHero({ project }: { project: CaseStudy }) {
           </ol>
         </nav>
 
-        <div className="mt-8 flex items-center gap-2.5 font-montserrat lg:mt-9">
+        <div className="mt-8 flex items-center gap-2.5 font-montserrat lg:mt-9 reveal-load">
           <span className="size-1.5 bg-[#197044]"></span>
           <p className="text-[11px] uppercase tracking-[1px] text-[#197044]">
             Case study / {project.category}
           </p>
         </div>
 
-        <h1 className="mt-6 max-w-250 text-[44px] leading-12 text-[#123D2B] lg:mt-7 lg:text-[96px] lg:leading-26">
+        <h1 style={{ "--reveal-delay": "80ms" } as React.CSSProperties} className="mt-6 max-w-250 text-[44px] leading-12 text-[#123D2B] lg:mt-7 lg:text-[96px] lg:leading-26 reveal-load">
           {project.title}
         </h1>
 
@@ -48,7 +48,7 @@ export default function CaseStudyHero({ project }: { project: CaseStudy }) {
         )}
 
         {(meta.length > 0 || project.url) && (
-          <dl className="mt-8 grid gap-6 border-y border-[#CFDAC8] py-5 font-montserrat sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
+          <dl style={{ "--reveal-delay": "240ms" } as React.CSSProperties} className="mt-8 grid gap-6 border-y border-[#CFDAC8] py-5 font-montserrat sm:grid-cols-2 lg:mt-10 lg:grid-cols-4 reveal-load">
             {meta.map((item) => (
               <div key={item.label}>
                 <dt className="text-[11px] uppercase tracking-[1px] text-[#647466]">{item.label}</dt>
@@ -75,7 +75,7 @@ export default function CaseStudyHero({ project }: { project: CaseStudy }) {
         )}
 
         {cover && (
-          <figure className="mt-8">
+          <figure style={{ "--reveal-delay": "320ms" } as React.CSSProperties} className="mt-8 reveal-load">
             <img
               src={cover}
               alt={`${project.title} website design preview`}

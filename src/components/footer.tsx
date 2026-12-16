@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { Link } from "@tanstack/react-router";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { LOCATIONS } from "#/content/locations";
@@ -35,7 +36,7 @@ export default function Footer() {
         {/* Top */}
         <div className="grid gap-x-6 gap-y-10 grid-cols-2 lg:grid-cols-[553fr_244fr_244fr_230fr_230fr] lg:gap-x-0">
           {/* Tagline */}
-          <div className="col-span-2 lg:col-span-1">
+          <Reveal className="col-span-2 lg:col-span-1">
             <h2 className="text-[20px]  text-[#123D2B] lg:text-[36px] lg:leading-11">
               <span className="lg:block">Thoughtfully designed.</span>
               <span className="lg:block"> Beautifully engineered.</span>
@@ -43,10 +44,10 @@ export default function Footer() {
             <p className="mt-5 font-montserrat text-sm text-[#647466] lg:mt-4 lg:text-xs">
               An independent studio. A world of possibility.
             </p>
-          </div>
+          </Reveal>
 
           {/* Explore */}
-          <div>
+          <Reveal delay={80}>
             <p className="font-montserrat text-[11px] uppercase tracking-[1px] text-[#647466] lg:text-[10px]">
               Explore
             </p>
@@ -63,8 +64,8 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
+          </Reveal>
+          <Reveal delay={160}>
             <p className="font-montserrat text-[11px] uppercase tracking-[1px] text-[#647466] lg:text-[10px]">
               Solutions
             </p>
@@ -81,10 +82,10 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Socials */}
-          <div>
+          <Reveal delay={240}>
             <p className="font-montserrat text-[11px] uppercase tracking-[1px] text-[#647466] lg:text-[10px]">
               Find us elsewhere
             </p>
@@ -103,10 +104,10 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Say hello */}
-          <div className="col-span-2 lg:col-span-1">
+          <Reveal delay={320} className="col-span-2 lg:col-span-1">
             <p className="font-montserrat text-[11px] uppercase tracking-[1px] text-[#647466] lg:text-[10px]">
               Say hello
             </p>
@@ -125,11 +126,11 @@ export default function Footer() {
                 <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Locations */}
-        <div className="mt-12 border-t border-[#CFDAC8] pt-6 lg:mt-14">
+        <Reveal className="mt-12 border-t border-[#CFDAC8] pt-6 lg:mt-14">
           <p className="font-montserrat text-[11px] uppercase tracking-[1px] text-[#647466] lg:text-[10px]">
             Web design across Nigeria
           </p>
@@ -146,16 +147,16 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
 
         {/* Large logo */}
-        <div className="mt-14 lg:mt-16">
+        <Reveal className="mt-14 lg:mt-16">
           <img
             src="/images/Brand.svg"
             alt="codeAlchemy"
             className="h-auto w-[86%] lg:w-[74%]"
           />
-        </div>
+        </Reveal>
 
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col gap-5 border-t border-[#CFDAC8] pt-7 font-montserrat text-xs text-[#647466] lg:mt-12 lg:flex-row lg:items-center lg:justify-between lg:gap-0 lg:pt-6 lg:text-[11px]">

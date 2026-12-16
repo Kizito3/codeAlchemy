@@ -8,6 +8,7 @@ import CaseStudyGallery from "#/components/work/casestudy-gallery";
 import CaseStudyFooter from "#/components/work/casestudy-footer";
 
 export const Route = createFileRoute("/work/$slug")({
+  remountDeps: ({ params }) => params,
   loader: ({ params }) => getCaseStudy({ data: params.slug }),
   head: ({ loaderData, params }) => {
     if (!loaderData) return {};

@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import CaseStudyCard from "#/components/work/casestudy-card";
@@ -14,24 +15,24 @@ export default function AboutWork({ projects }: { projects: CaseStudyCardData[] 
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <Eyebrow>Selected work</Eyebrow>
-            <h2 className="mt-6 text-[44px] leading-12 text-[#19382B] lg:text-[56px] lg:leading-15">
+            <Reveal as="h2" delay={80} className="mt-6 text-[44px] leading-12 text-[#19382B] lg:text-[56px] lg:leading-15">
               See the thinking in practice.
-            </h2>
+            </Reveal>
           </div>
-          <Link
+          <Reveal as={Link} delay={160}
             to="/work"
             className="inline-flex items-center gap-1.5 border-b border-[#197044] pb-0.5 font-montserrat text-sm text-[#197044] transition-opacity hover:opacity-70 lg:mb-1"
           >
             View all work
             <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
-          </Link>
+          </Reveal>
         </div>
 
         <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
-          {shown.map((project) => (
-            <li key={project.id}>
+          {shown.map((project, index) => (
+            <Reveal as="li" delay={(index % 2) * 100} key={project.id}>
               <CaseStudyCard project={project} />
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

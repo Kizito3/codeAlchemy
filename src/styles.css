@@ -162,3 +162,26 @@ body {
     @apply font-sans;
   }
 }
+
+/* Scroll reveal (see components/reveal.tsx). Content stays visible without
+   JavaScript and for visitors who prefer reduced motion. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* Above the fold: plays on load without waiting for JavaScript. */
+  .reveal-load {
+    animation: reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+  }
+  /* "backwards" fill leaves hover transforms and opacity alone afterwards. */
+  [data-reveal][data-revealed] {
+    animation: reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms) backwards;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}

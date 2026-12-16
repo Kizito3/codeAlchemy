@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import AboutCta from "#/components/about/about-cta";
@@ -32,10 +33,10 @@ function LocationsPage() {
       <section className="bg-[#E9F0E3] pb-16 pt-12 lg:pb-26 lg:pt-20">
         <div className="mx-auto max-w-360 px-6 lg:px-20">
           <Eyebrow>Locations</Eyebrow>
-          <h1 className="mt-6 max-w-250 text-[44px] leading-12 text-[#123D2B] lg:text-[80px] lg:leading-22">
+          <h1 style={{ "--reveal-delay": "80ms" } as React.CSSProperties} className="mt-6 max-w-250 text-[44px] leading-12 text-[#123D2B] lg:text-[80px] lg:leading-22 reveal-load">
             Web design for businesses across Nigeria.
           </h1>
-          <p className="mt-6 max-w-2xl font-montserrat text-base leading-7 text-[#647466] lg:text-lg">
+          <p style={{ "--reveal-delay": "160ms" } as React.CSSProperties} className="mt-6 max-w-2xl font-montserrat text-base leading-7 text-[#647466] lg:text-lg reveal-load">
             codeAlchemy is a web design and development studio based in Owerri.
             We build websites for businesses in cities across the country. Find
             yours to see how we’d approach it.
@@ -47,13 +48,13 @@ function LocationsPage() {
               if (inRegion.length === 0) return null;
 
               return (
-                <div key={region}>
+                <Reveal key={region}>
                   <p className="font-montserrat text-[11px] uppercase tracking-[1px] text-[#197044]">
                     {region}
                   </p>
                   <ul className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-                    {inRegion.map((l) => (
-                      <li key={l.slug}>
+                    {inRegion.map((l, index) => (
+                      <Reveal as="li" delay={(index % 3) * 100} key={l.slug}>
                         <Link
                           to="/web-designer-in/$city"
                           params={{ city: l.slug }}
@@ -76,10 +77,10 @@ function LocationsPage() {
                             />
                           </span>
                         </Link>
-                      </li>
+                      </Reveal>
                     ))}
                   </ul>
-                </div>
+                </Reveal>
               );
             })}
           </div>

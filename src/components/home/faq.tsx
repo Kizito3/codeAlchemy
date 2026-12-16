@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Minus, Plus } from "lucide-react";
@@ -45,29 +46,29 @@ export default function FaqSection({ faqs = defaultFaqs }: { faqs?: readonly Faq
         <div className="grid gap-10 lg:grid-cols-[520fr_760fr] lg:gap-0">
           {/* Left: intro */}
           <div>
-            <div className="flex items-center gap-2.5 font-montserrat">
+            <Reveal className="flex items-center gap-2.5 font-montserrat">
               <span className="size-1.5 bg-[#197044]"></span>
               <p className="text-[11px] uppercase tracking-[1px] text-[#197044]">
                 07 / A little clarity
               </p>
-            </div>
+            </Reveal>
 
-            <h2 className="mt-6 text-[44px] leading-12 text-[#19382B] lg:mt-5 lg:text-[60px] lg:leading-16">
+            <Reveal as="h2" delay={80} className="mt-6 text-[44px] leading-12 text-[#19382B] lg:mt-5 lg:text-[60px] lg:leading-16">
               Good questions. Honest answers.
-            </h2>
+            </Reveal>
 
-            <p className="mt-6 max-w-100 font-montserrat text-base leading-6.75 text-[#647466] lg:mt-7">
+            <Reveal as="p" delay={160} className="mt-6 max-w-100 font-montserrat text-base leading-6.75 text-[#647466] lg:mt-7">
               Every project is different. Here are a few things you might be
               wondering before we start a conversation.
-            </p>
+            </Reveal>
 
-            <Link
+            <Reveal as={Link} delay={240}
               to="/about"
               className="mt-6 inline-flex items-center gap-1.5 border-b border-[#197044] pb-0.5 font-montserrat text-sm text-[#197044] transition-opacity hover:opacity-70"
             >
               Ask us something else
               <ArrowUpRight className="size-3.5" strokeWidth={1.5} />
-            </Link>
+            </Reveal>
           </div>
 
           {/* Right: accordion */}
@@ -75,7 +76,7 @@ export default function FaqSection({ faqs = defaultFaqs }: { faqs?: readonly Faq
             {faqs.map((faq, i) => {
               const isOpen = openIndex === i;
               return (
-                <li key={faq.question} className="border-t border-[#CFDAC8]">
+                <Reveal as="li" key={faq.question} className="border-t border-[#CFDAC8]">
                   <h3>
                     <button
                       type="button"
@@ -114,7 +115,7 @@ export default function FaqSection({ faqs = defaultFaqs }: { faqs?: readonly Faq
                       </p>
                     </div>
                   </div>
-                </li>
+                </Reveal>
               );
             })}
           </ul>

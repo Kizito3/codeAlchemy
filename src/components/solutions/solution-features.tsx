@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { Check } from "lucide-react";
 import Eyebrow from "#/components/about/eyebrow";
 import type { Solution } from "#/content/solutions";
@@ -9,17 +10,17 @@ export default function SolutionFeatures({ solution }: { solution: Solution }) {
         <div className="grid gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
           <div>
             <Eyebrow>What we build</Eyebrow>
-            <h2 className="mt-6 text-[44px] leading-12 text-[#19382B] lg:text-[56px] lg:leading-15">
+            <Reveal as="h2" delay={80} className="mt-6 text-[44px] leading-12 text-[#19382B] lg:text-[56px] lg:leading-15">
               What we build for you.
-            </h2>
-            <p className="mt-5 max-w-sm font-montserrat text-base leading-7 text-[#647466]">
+            </Reveal>
+            <Reveal as="p" delay={160} className="mt-5 max-w-sm font-montserrat text-base leading-7 text-[#647466]">
               The exact scope depends on your goals. This is what we typically include.
-            </p>
+            </Reveal>
           </div>
 
           <ul className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {solution.features.map((feature) => (
-              <li
+            {solution.features.map((feature, index) => (
+              <Reveal as="li" delay={(index % 2) * 100}
                 key={feature}
                 className="flex items-start gap-3.5 border-t border-[#CFDAC8] pt-5"
               >
@@ -27,7 +28,7 @@ export default function SolutionFeatures({ solution }: { solution: Solution }) {
                   <Check className="size-3" strokeWidth={2.5} />
                 </span>
                 <p className="font-montserrat text-[15px] leading-6.5 text-[#19382B]">{feature}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

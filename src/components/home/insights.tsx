@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 
@@ -20,30 +21,30 @@ export default function InsightsSection({ posts }: { posts: Post[] }) {
         {/* Header */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="flex items-center gap-2.5 font-montserrat">
+            <Reveal className="flex items-center gap-2.5 font-montserrat">
               <span className="size-1.5 bg-[#197044]"></span>
               <p className="text-[11px] uppercase tracking-[1px] text-[#197044]">
                 06 / The journal
               </p>
-            </div>
-            <h2 className="mt-6 text-[44px] leading-12 text-[#19382B] lg:mt-5 lg:text-[60px] lg:leading-16">
+            </Reveal>
+            <Reveal as="h2" delay={80} className="mt-6 text-[44px] leading-12 text-[#19382B] lg:mt-5 lg:text-[60px] lg:leading-16">
               Thoughts from the studio.
-            </h2>
+            </Reveal>
           </div>
 
-          <Link
+          <Reveal as={Link} delay={160}
             to="/insights"
             className="inline-flex h-13 w-full items-center justify-between rounded-[3px] border border-[#CCD7C6] pl-5.75 pr-6 font-montserrat text-[13px] text-[#19382B] transition-colors hover:bg-[#F5F7EF] lg:mb-1 lg:w-auto lg:justify-start lg:gap-8"
           >
             All insights
             <ArrowUpRight className="size-4" strokeWidth={1.5} />
-          </Link>
+          </Reveal>
         </div>
 
         {/* Posts */}
         <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-11 lg:grid-cols-3">
-          {posts.map((post) => (
-            <li key={post.id}>
+          {posts.map((post, index) => (
+            <Reveal as="li" delay={(index % 3) * 100} key={post.id}>
               <Link
                 to="/insights/$slug"
                 params={{ slug: post.slug }}
@@ -80,7 +81,7 @@ export default function InsightsSection({ posts }: { posts: Post[] }) {
                   />
                 </div>
               </Link>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import Eyebrow from "#/components/about/eyebrow";
@@ -23,17 +24,17 @@ function SolutionsPage() {
       <section className="bg-[#E9F0E3] pb-16 pt-12 lg:pb-26 lg:pt-20">
         <div className="mx-auto max-w-360 px-6 lg:px-20">
           <Eyebrow>Solutions</Eyebrow>
-          <h1 className="mt-6 max-w-250 text-[44px] leading-12 text-[#123D2B] lg:text-[80px] lg:leading-22">
+          <h1 style={{ "--reveal-delay": "80ms" } as React.CSSProperties} className="mt-6 max-w-250 text-[44px] leading-12 text-[#123D2B] lg:text-[80px] lg:leading-22 reveal-load">
             Websites and systems for your kind of business.
           </h1>
-          <p className="mt-6 max-w-2xl font-montserrat text-base leading-7 text-[#647466] lg:text-lg">
+          <p style={{ "--reveal-delay": "160ms" } as React.CSSProperties} className="mt-6 max-w-2xl font-montserrat text-base leading-7 text-[#647466] lg:text-lg reveal-load">
             Every industry has its own audience, its own questions and its own way of
             turning visitors into customers. Choose yours to see how we’d approach it.
           </p>
 
           <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {SOLUTIONS.map((s) => (
-              <li key={s.slug}>
+            {SOLUTIONS.map((s, index) => (
+              <Reveal as="li" delay={(index % 3) * 100} key={s.slug}>
                 <Link
                   to="/solutions/$slug"
                   params={{ slug: s.slug }}
@@ -54,7 +55,7 @@ function SolutionsPage() {
                     />
                   </span>
                 </Link>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>

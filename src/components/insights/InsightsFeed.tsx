@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { useMemo, useState } from "react";
 import FeaturedInsight from "./FeaturedInsight";
 import InsightCard from "./InsightCard";
@@ -42,7 +43,7 @@ export default function InsightsFeed({ posts }: { posts: ListPost[] }) {
     <section className="bg-white py-12 lg:py-20">
       <div className="mx-auto max-w-360 px-6 lg:px-20">
         {categories.length > 1 && (
-          <div role="group" aria-label="Filter by topic" className="flex flex-wrap gap-2">
+          <Reveal role="group" aria-label="Filter by topic" className="flex flex-wrap gap-2">
             <button
               type="button"
               aria-pressed={category === "All"}
@@ -62,21 +63,21 @@ export default function InsightsFeed({ posts }: { posts: ListPost[] }) {
                 {name} ({count})
               </button>
             ))}
-          </div>
+          </Reveal>
         )}
 
         {featured && (
-          <div className="mt-10 border-b border-[#E3EADD] pb-12 lg:mt-12 lg:pb-16">
+          <Reveal className="mt-10 border-b border-[#E3EADD] pb-12 lg:mt-12 lg:pb-16">
             <FeaturedInsight post={featured} />
-          </div>
+          </Reveal>
         )}
 
         {rest.length > 0 && (
           <ul className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-14 lg:grid-cols-3">
-            {rest.map((post) => (
-              <li key={post.id}>
+            {rest.map((post, index) => (
+              <Reveal as="li" delay={(index % 3) * 100} key={post.id}>
                 <InsightCard post={post} />
-              </li>
+              </Reveal>
             ))}
           </ul>
         )}

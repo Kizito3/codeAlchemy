@@ -1,3 +1,4 @@
+import Reveal from "#/components/reveal";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import Eyebrow from "#/components/about/eyebrow";
@@ -19,21 +20,21 @@ export default function SolutionMore({
           {related && (
             <div>
               <Eyebrow>Related work</Eyebrow>
-              <h2 className="mt-6 text-[36px] leading-10 text-[#19382B] lg:text-[44px] lg:leading-12">
+              <Reveal as="h2" delay={80} className="mt-6 text-[36px] leading-10 text-[#19382B] lg:text-[44px] lg:leading-12">
                 See the thinking in practice.
-              </h2>
-              <div className="mt-8">
+              </Reveal>
+              <Reveal delay={160} className="mt-8">
                 <CaseStudyCard project={related} />
-              </div>
+              </Reveal>
             </div>
           )}
 
           <div>
             <Eyebrow>More solutions</Eyebrow>
-            <h2 className="mt-6 text-[36px] leading-10 text-[#19382B] lg:text-[44px] lg:leading-12">
+            <Reveal as="h2" delay={80} className="mt-6 text-[36px] leading-10 text-[#19382B] lg:text-[44px] lg:leading-12">
               Other ways we can help.
-            </h2>
-            <ul className="mt-8 divide-y divide-[#E3EADD] border-y border-[#E3EADD]">
+            </Reveal>
+            <Reveal as="ul" delay={160} className="mt-8 divide-y divide-[#E3EADD] border-y border-[#E3EADD]">
               {others.map((s) => (
                 <li key={s.slug}>
                   <Link
@@ -56,7 +57,7 @@ export default function SolutionMore({
                   </Link>
                 </li>
               ))}
-            </ul>
+            </Reveal>
           </div>
         </div>
       </div>

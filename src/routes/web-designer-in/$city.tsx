@@ -9,6 +9,7 @@ import { getLocation } from "#/content/locations";
 import { locationJsonLd, seoHead } from "#/lib/seo";
 
 export const Route = createFileRoute("/web-designer-in/$city")({
+  remountDeps: ({ params }) => params,
   loader: ({ params }) => {
     const location = getLocation(params.city);
     if (!location) throw notFound();
